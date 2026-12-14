@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devolutiva e Dicas Práticas — Gestores e Professores de Projetos (2026)</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-light: #1d5b96;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --yellow: #a16207;
+      --yellow-bg: #fef9c3;
+      --yellow-border: #eab308;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --gray: #475569;
+      --gray-bg: #f1f5f9;
+      --gray-border: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 20px 28px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header.app-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    header.app-header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 435px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .selector-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .selector-box label {
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .nav-prof {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .nav-prof button {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .nav-prof button:hover {
+      background: #bfdbfe;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .highlight-input {
+      border: 2px solid #0d9488 !important;
+      background: #f0fdfa;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .indicator-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .indicator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .indicator-header span.title {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .badge-max {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .indicator-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .indicator-input-row input {
+      width: 95px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .gap-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .total-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-box .label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .total-box .value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .farol-banner {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .farol-verde {
+      background-color: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .farol-amarelo {
+      background-color: var(--yellow-bg);
+      border-color: var(--yellow-border);
+      color: var(--yellow);
+    }
+
+    .farol-vermelho {
+      background-color: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .farol-neutro {
+      background-color: var(--gray-bg);
+      border-color: var(--gray-border);
+      color: var(--gray);
+    }
+
+    .farol-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .farol-verde .farol-dot {
+      background-color: #16a34a;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .farol-amarelo .farol-dot {
+      background-color: #eab308;
+      box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.25);
+    }
+
+    .farol-vermelho .farol-dot {
+      background-color: #dc2626;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+    }
+
+    .farol-neutro .farol-dot {
+      background-color: #64748b;
+      box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.25);
+    }
+
+    .farol-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .farol-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-print {
+      background: #0d9488;
+      color: white;
+    }
+
+    .doc-panel {
+      background: white;
+      padding: 34px 38px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .doc-header {
+      text-align: center;
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .doc-header .gov {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .doc-header h3 {
+      font-size: 1.18rem;
+      margin-top: 4px;
+      color: #0f172a;
+    }
+
+    .doc-farol-box {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .doc-meta-table, .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .doc-meta-table td, .summary-table th, .summary-table td {
+      border: 1px solid #94a3b8;
+      padding: 7px 10px;
+    }
+
+    .summary-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .summary-table td.num, .summary-table th.num {
+      text-align: center;
+    }
+
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-block h4 {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .tip-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .tip-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .delta-pill {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .editable-area {
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .editable-area ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .editable-area li {
+      margin-bottom: 4px;
+    }
+
+    .hint-edit {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 44px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .sig-line {
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: white;
+        padding: 0;
+      }
+      header.app-header, .input-column, .no-print {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+      }
+      .doc-panel {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .editable-area {
+        border: none;
+        padding: 2px 0;
+      }
+      .tip-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header class="app-header">
+    <div>
+      <h1>Devolutiva e Dicas Práticas — Equipe Gestora & Professores de Projetos (SEDUC-SP)</h1>
+      <p>Base pré-carregada da EE Profª Maria Ester das Neves Dutra Damásio — calibrada pelas Tabelas 2 e 3 da Portaria Conjunta SUCOR–SUPED nº 05/2026</p>
+    </div>
+    <button class="btn-print" onclick="gerarPDF()">Gerar / Imprimir PDF</button>
+  </header>
+
+  <div class="layout">
+    <div class="panel input-column">
+      <div class="selector-box">
+        <label for="filtroSegmento">Filtrar por Segmento</label>
+        <select id="filtroSegmento" onchange="filtrarSeletor()" style="margin-bottom: 10px;">
+          <option value="todos">Todos (6 Equipe Gestora + 20 Professores de Projetos = 26)</option>
+          <option value="gestor">Somente Equipe Gestora (CGP / Vice-Diretor — 6)</option>
+          <option value="projeto">Somente Professores de Projetos (20)</option>
+        </select>
+
+        <label for="seletorPessoa">Selecionar Avaliado(a) do Levantamento</label>
+        <select id="seletorPessoa" onchange="carregarSelecionado()"></select>
+        <div class="nav-prof">
+          <button type="button" onclick="navegarPessoa(-1)">← Anterior</button>
+          <button type="button" onclick="navegarPessoa(1)">Próximo →</button>
+        </div>
+      </div>
+
+      <h2>1. Calibragem e Dados</h2>
+
+      <div class="form-group">
+        <label for="segmentoTipo">Segmento / Tabela de Ponderação</label>
+        <select id="segmentoTipo" onchange="calibrarInterface()">
+          <option value="gestor">Equipe Gestora (Tabela 3 — Formação, Metas, Estudantes, QM)</option>
+          <option value="projeto">Professor de Projetos (Tabela 2 — Atuação Projetos, Formação, Metas, Diretor)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="bonusStatus">Enquadramento de Bônus</label>
+        <select id="bonusStatus" onchange="calibrarInterface()">
+          <option value="com">Com bônus (inclui Atingimento de Metas)</option>
+          <option value="sem">Sem bônus (Metas redistribuídas conforme Portaria)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="escola">Unidade Escolar</label>
+        <input type="text" id="escola" value="EE Profª Maria Ester das Neves Dutra Damásio" oninput="agendarAtualizacao()">
+      </div>
+
+      <div class="form-group">
+        <label for="diretor">Nome do(a) Diretor(a)</label>
+        <input type="text" id="diretor" value="Paulo Cesar Gonçalves" oninput="agendarAtualizacao()">
+      </div>
+
+      <div class="form-group">
+        <label for="avaliado">Nome do(a) Avaliado(a)</label>
+        <input type="text" id="avaliado" oninput="agendarAtualizacao()">
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="funcaoAtuacao">Função / Projeto / Atuação</label>
+          <input type="text" id="funcaoAtuacao" class="highlight-input" oninput="agendarAtualizacao()">
+        </div>
+        <div class="form-group">
+          <label for="periodo">Período</label>
+          <input type="text" id="periodo" value="2026" oninput="agendarAtualizacao()">
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. Porcentagens Obtidas</h2>
+      <div id="indicadores-container"></div>
+
+      <div class="total-box">
+        <div>
+          <div class="label">Soma das Porcentagens</div>
+          <div class="label" id="total-max-texto" style="font-weight: 400;">Máximo possível: 100,00%</div>
+        </div>
+        <div class="value" id="soma-percentual">0,00%</div>
+      </div>
+
+      <div class="farol-banner farol-vermelho" id="painel-farol">
+        <div class="farol-left">
+          <span class="farol-dot"></span>
+          <div>
+            <div id="painel-farol-titulo">FAROL VERMELHO</div>
+            <div class="farol-sub" id="painel-farol-faixa">Abaixo de 50%</div>
+          </div>
+        </div>
+        <div id="painel-farol-pct">0,00%</div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" onclick="atualizarTudo()">Atualizar Dicas</button>
+        <button class="btn-secondary" onclick="zerarValores()">Zerar</button>
+      </div>
+    </div>
+
+    <div class="doc-panel">
+      <div class="hint-edit no-print">
+        <span>Clique em qualquer texto abaixo para ajustar antes de gerar o PDF para entrega.</span>
+      </div>
+
+      <div class="doc-header">
+        <div class="gov">Governo do Estado de São Paulo • Secretaria da Educação (SEDUC-SP)</div>
+        <h3 id="doc-titulo-principal">DEVOLUTIVA E DICAS PRÁTICAS — EQUIPE GESTORA</h3>
+      </div>
+
+      <div class="doc-farol-box farol-vermelho" id="doc-farol-box">
+        <div class="farol-left">
+          <span class="farol-dot"></span>
+          <span id="doc-farol-titulo">FAROL VERMELHO</span>
+        </div>
+        <span class="farol-sub" id="doc-farol-detalhe">Abaixo de 50% • Obtido: 0,00%</span>
+      </div>
+
+      <table class="doc-meta-table">
+        <tr>
+          <td colspan="2"><strong>Escola:</strong> <span id="doc-escola">EE Profª Maria Ester das Neves Dutra Damásio</span></td>
+        </tr>
+        <tr>
+          <td style="width: 58%;"><strong>Avaliado(a):</strong> <span id="doc-avaliado">___________________________________</span></td>
+          <td><strong>Função / Projeto:</strong> <span id="doc-funcao">_________________</span></td>
+        </tr>
+        <tr>
+          <td><strong>Diretor(a):</strong> <span id="doc-diretor">Paulo Cesar Gonçalves</span></td>
+          <td><strong>Período / Data:</strong> <span id="doc-periodo-data"></span></td>
+        </tr>
+        <tr>
+          <td colspan="2"><strong>Segmento / Ponderação:</strong> <span id="doc-segmento-info"></span></td>
+        </tr>
+      </table>
+
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Item Avaliado</th>
+            <th class="num">Obtido</th>
+            <th class="num">Máximo</th>
+            <th class="num">Margem para o Máximo</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+        <tfoot>
+          <tr style="background: #f8fafc; font-weight: 700;">
+            <td>TOTAL</td>
+            <td class="num" id="doc-total-obtido">0,00%</td>
+            <td class="num" id="doc-total-max">100,00%</td>
+            <td class="num" id="doc-total-falta">100,00%</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="section-block">
+        <h4>Resumo da Margem de Melhora</h4>
+        <div class="editable-area" contenteditable="true" id="doc-resumo-margem"></div>
+      </div>
+
+      <div class="section-block">
+        <h4>Dicas Práticas por Item</h4>
+        <div id="doc-dicas-container"></div>
+      </div>
+
+      <div class="signatures">
+        <div class="sig-line">
+          <strong id="sig-diretor">Paulo Cesar Gonçalves</strong><br>
+          Diretor(a) de Escola • Assinatura
+        </div>
+        <div class="sig-line">
+          <strong id="sig-avaliado">Avaliado(a)</strong><br>
+          Ciente
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Base extraída integralmente das tabelas do documento "montar o projeto para o Paulo.docx"
+  // Cruzada com atribuições conhecidas de projetos/funções da unidade escolar
+  const baseAvaliados = [
+    // EQUIPE GESTORA (6)
+    {
+      segmento: "gestor",
+      perfil: "Coordenador de Gestão Pedagógica / Geral",
+      nome: "ANA GABRIELA DANTAS DE ARRUDA ANSELMI",
+      cat: "A",
+      bonus: "com",
+      valores: { formacao: 18.78, metas: 3.75, estudantes: 21.35, qm: 23.30 },
+      atuacao: "Coordenador de Gestão Pedagógica / Geral",
+      naoAvaliado: false
+    },
+    {
+      segmento: "gestor",
+      perfil: "Vice-Diretor",
+      nome: "RAQUEL SANTOS DA SILVA",
+      cat: "A",
+      bonus: "com",
+      valores: { formacao: 0.00, metas: 3.75, estudantes: 21.17, qm: 22.82 },
+      atuacao: "Vice-Diretor(a) Escolar",
+      naoAvaliado: false
+    },
+    {
+      segmento: "gestor",
+      perfil: "Coordenador de Gestão Pedagógica / Geral",
+      nome: "REGINA LUCIA DE ALMEIDA NARDINI",
+      cat: "A",
+      bonus: "com",
+      valores: { formacao: 20.83, metas: 25.00, estudantes: 21.27, qm: 23.62 },
+      atuacao: "Coordenador de Gestão Pedagógica / Geral",
+      naoAvaliado: false
+    },
+    {
+      segmento: "gestor",
+      perfil: "Vice-Diretor",
+      nome: "CLESIA DA SILVA RODRIGUES",
+      cat: "A",
+      bonus: "com",
+      valores: { formacao: 0.00, metas: 3.75, estudantes: 22.10, qm: 24.32 },
+      atuacao: "Vice-Diretor(a) Escolar",
+      naoAvaliado: false
+    },
+    {
+      segmento: "gestor",
+      perfil: "Coordenador de Gestão Pedagógica / Geral",
+      nome: "NATALIA CRISTINA DA SILVA LOPES",
+      cat: "A",
+      bonus: "com",
+      valores: { formacao: 17.29, metas: 3.54, estudantes: 21.70, qm: 24.17 },
+      atuacao: "Coordenador de Gestão Pedagógica / Geral",
+      naoAvaliado: false
+    },
+    {
+      segmento: "gestor",
+      perfil: "Vice-Diretor",
+      nome: "EDSON FRANCISCO DA SILVA",
+      cat: "A",
+      bonus: "com",
+      valores: { formacao: 0.00, metas: 3.75, estudantes: 20.32, qm: 24.02 },
+      atuacao: "Vice-Diretor(a) Escolar",
+      naoAvaliado: false
+    },
+
+    // PROFESSORES DE PROJETOS (20)
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "FRANCIANE LEANDRO BUENO CREPALDI",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 38.36, formacao: 7.16, metas: 7.14, diretor: 20.00 },
+      atuacao: "Sala de Rec. Transtornos do Espectro Autista (AEE)",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "NILTON CARLOS DA SILVA GARCEZ",
+      cat: "F",
+      bonus: "com",
+      valores: { atuacao: 39.18, formacao: 0.00, metas: 7.13, diretor: 40.00 },
+      atuacao: "Professor Orientador de Convivência (POC)",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "SHIRLEY CRISTINA MACHADO DIAS",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 39.67, formacao: 9.55, metas: 3.84, diretor: 40.00 },
+      atuacao: "Ensino Colaborativo / Sala de Recursos DI / Tutoria Matemática",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "MIRIAN DE MELLO",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 39.67, formacao: 9.83, metas: 2.36, diretor: 40.00 },
+      atuacao: "Ensino Colaborativo / Sala de Rec. TEA (AEE)",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "MARIA CRISTINA DE OLIVEIRA SILVA",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 40.00, formacao: 1.15, metas: 1.50, diretor: 40.00 },
+      atuacao: "Tutoria Língua Portuguesa — Anos Finais",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "RITA DE CÁSSIA FRANCISCO DE SOUZA",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 39.84, formacao: 0.00, metas: 0.00, diretor: 28.00 },
+      atuacao: "Ensino Colaborativo / Sala de Rec. TEA e DI (AEE)",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "GABRIEL DE ANDRADE RICARDO",
+      cat: "A",
+      bonus: "com",
+      valores: { atuacao: 30.32, formacao: 0.00, metas: 0.00, diretor: 20.00 },
+      atuacao: "Sala de Leitura",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "LETICIA GOMES DO NASCIMENTO",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 39.67, formacao: 1.50, metas: 0.00, diretor: 32.00 },
+      atuacao: "Expansão Noturno",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "CRISTIANE SOUZA DOS SANTOS ROCHA",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 39.84, formacao: 6.25, metas: 3.84, diretor: 40.00 },
+      atuacao: "Altas Habilidades / Sala de Rec. TEA e DI / Ensino Colaborativo",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "REBERT JACINTO DOS SANTOS",
+      cat: "F",
+      bonus: "com",
+      valores: { atuacao: 0.00, formacao: 0.00, metas: 0.00, diretor: 0.00 },
+      atuacao: "Professor de Projetos",
+      naoAvaliado: true
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "MARCIO MARCELINO",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 14.42, formacao: 0.00, metas: 0.09, diretor: 36.00 },
+      atuacao: "Sala de Recursos Deficiência Intelectual (AEE)",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "CLESIA DA SILVA RODRIGUES",
+      cat: "A",
+      bonus: "com",
+      valores: { atuacao: 0.00, formacao: 0.00, metas: 0.00, diretor: 0.00 },
+      atuacao: "Professor de Projetos",
+      naoAvaliado: true
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "AYLA PEREIRA DE CAMARGO",
+      cat: "A",
+      bonus: "com",
+      valores: { atuacao: 28.69, formacao: 2.49, metas: 4.05, diretor: 32.00 },
+      atuacao: "Sala de Leitura",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "JONATHAN MENDES DE OLIVEIRA DOS SANTOS",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 39.34, formacao: 6.24, metas: 0.00, diretor: 36.00 },
+      atuacao: "Oficinas Culturais (Desenho, Fotografia, Cinema)",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "MARIA CRISTINA SILVA OLIVEIRA",
+      cat: "A",
+      bonus: "com",
+      valores: { atuacao: 0.00, formacao: 0.00, metas: 0.00, diretor: 0.00 },
+      atuacao: "Professor de Projetos",
+      naoAvaliado: true
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "LARA LANE DE JESUS SILVA",
+      cat: "A",
+      bonus: "com",
+      valores: { atuacao: 0.00, formacao: 0.00, metas: 0.00, diretor: 0.00 },
+      atuacao: "Professor de Projetos",
+      naoAvaliado: true
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "EVELIZE GALEMBECH FARINA",
+      cat: "A",
+      bonus: "com",
+      valores: { atuacao: 0.00, formacao: 0.00, metas: 0.00, diretor: 0.00 },
+      atuacao: "Professor de Projetos",
+      naoAvaliado: true
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "ROSEMAREA APARECIDA SANTOS DE SÁ",
+      cat: "O",
+      bonus: "com",
+      valores: { atuacao: 39.02, formacao: 8.83, metas: 10.00, diretor: 40.00 },
+      atuacao: "Interlocutor de Libras",
+      naoAvaliado: false
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "GILBERTO MARIANO SILVA",
+      cat: "F",
+      bonus: "com",
+      valores: { atuacao: 0.00, formacao: 0.00, metas: 0.00, diretor: 0.00 },
+      atuacao: "Professor de Projetos",
+      naoAvaliado: true
+    },
+    {
+      segmento: "projeto",
+      perfil: "Professor de Projetos",
+      nome: "ANDERSON GUEIROS DE MIRANDA",
+      cat: "F",
+      bonus: "com",
+      valores: { atuacao: 0.00, formacao: 0.00, metas: 0.00, diretor: 0.00 },
+      atuacao: "Professor de Projetos",
+      naoAvaliado: true
+    }
+  ];
+
+  // Configuração oficial de pesos e dicas por segmento (Portaria Conjunta SUCOR-SUPED nº 05/2026)
+  const configSegmentos = {
+    gestor: {
+      tituloDoc: "DEVOLUTIVA E DICAS PRÁTICAS — EQUIPE GESTORA",
+      descricaoPond: "Tabela 3 (Equipe Gestora) — Portaria Conjunta SUCOR–SUPED nº 05/2026",
+      itens: {
+        com: [
+          { chave: "formacao", nome: "Formação", max: 25 },
+          { chave: "metas", nome: "Atingimento de Metas", max: 25 },
+          { chave: "estudantes", nome: "Avaliação dos Estudantes", max: 25 },
+          { chave: "qm", nome: "Avaliação do QM", max: 25 }
+        ],
+        sem: [
+          { chave: "formacao", nome: "Formação", max: 33 },
+          { chave: "estudantes", nome: "Avaliação dos Estudantes", max: 33 },
+          { chave: "qm", nome: "Avaliação do QM", max: 34 }
+        ]
+      },
+      dicas: {
+        formacao: {
+          dicas: [
+            "Conclua os percursos formativos da EFAPE voltados à gestão escolar e acompanhamento pedagógico dentro do cronograma da rede.",
+            "Transforme as pautas estudadas nas formações em roteiros práticos de ATPC e devolutivas formativas aos docentes.",
+            "Mantenha o acompanhamento semanal dos próprios módulos formativos para não acumular pendências perto do encerramento da etapa."
+          ],
+          ok: "Aqui está no teto. Seguir articulando as formações da rede com as pautas de ATPC e acompanhamento da equipe mantém esse indicador alto."
+        },
+        metas: {
+          dicas: [
+            "Acompanhe semanalmente o painel BI da escola (Prova Paulista, Tarefa SP, Redação Paulista e frequência discente) para agir rápido nas turmas críticas.",
+            "Organize planos de recomposição das aprendizagens junto aos professores com foco nos descritores de menor acerto.",
+            "Faça alinhamentos quinzenais por ano/série para revisar metas intermediárias e apoiar professores com maior defasagem nas turmas."
+          ],
+          ok: "Aqui está no teto. Manter o monitoramento ativo do BI e os alinhamentos de recomposição com os docentes sustenta os resultados."
+        },
+        estudantes: {
+          dicas: [
+            "Amplie a escuta ativa com representantes de turma e estudantes sobre clima escolar, organização da rotina e apoio pedagógico.",
+            "Dê retorno visível às demandas levantadas pelos alunos, mostrando o que foi ajustado na escola.",
+            "Circule nos horários de entrada, intervalos e trocas de aula para fortalecer o vínculo e a presença acolhedora da gestão."
+          ],
+          ok: "Aqui está no teto. A presença ativa junto aos estudantes e o diálogo constante com as turmas sustentam essa avaliação."
+        },
+        qm: {
+          dicas: [
+            "Fortaleça a comunicação interna e a transparência dos combinados entre equipe gestora, docentes e quadro de apoio.",
+            "Garanta devolutivas de observação de sala de aula objetivas, respeitosas e focadas em soluções práticas do dia a dia.",
+            "Organize os fluxos administrativos e pedagógicos com antecedência para evitar demandas de última hora para a equipe."
+          ],
+          ok: "Aqui está no teto. Manter a clareza nos combinados e o suporte próximo à equipe preserva o bom clima institucional."
+        }
+      }
+    },
+    projeto: {
+      tituloDoc: "DEVOLUTIVA E DICAS PRÁTICAS — PROFESSOR DE PROJETOS",
+      descricaoPond: "Tabela 2 (Programas, Projetos e Outras Modalidades) — Portaria Conjunta SUCOR–SUPED nº 05/2026",
+      itens: {
+        com: [
+          { chave: "atuacao", nome: "Atuação em Programas, Projetos e Outras Modalidades", max: 40 },
+          { chave: "formacao", nome: "Formação", max: 10 },
+          { chave: "metas", nome: "Atingimento de Metas", max: 10 },
+          { chave: "diretor", nome: "Avaliação Diretor(a) / Trio Gestor", max: 40 }
+        ],
+        sem: [
+          { chave: "atuacao", nome: "Atuação em Programas, Projetos e Outras Modalidades", max: 40 },
+          { chave: "formacao", nome: "Formação", max: 20 },
+          { chave: "diretor", nome: "Avaliação Diretor(a) / Trio Gestor", max: 40 }
+        ]
+      },
+      dicas: {
+        atuacao: {
+          dicas: [
+            "Mantenha os registros de atendimento, planos de trabalho e cronogramas do projeto (AEE, Sala de Leitura, POC, Tutoria ou Oficinas) rigorosamente atualizados dentro do prazo.",
+            "Documente semanalmente as ações realizadas e os atendimentos individuais ou em grupo para garantir rastreabilidade na SED e nos relatórios da escola.",
+            "Articule o plano do projeto diretamente com os professores das classes regulares para evitar ações isoladas."
+          ],
+          ok: "Aqui está no teto. Manter os registros do projeto em dia e a integração com as turmas regulares preserva essa pontuação máxima."
+        },
+        formacao: {
+          dicas: [
+            "Faça o curso do Multiplica e as trilhas específicas da EFAPE voltadas à sua modalidade de atuação (Educação Especial, Leitura, Convivência ou Tutoria).",
+            "Reserve dois blocos curtos na semana para avançar nos cursos, evitando deixar módulos para a reta final.",
+            "Leve uma prática ou ferramenta aprendida nas formações para aplicar diretamente nos atendimentos ou oficinas."
+          ],
+          ok: "Aqui está no teto. Seguir no ritmo regular de estudos e aplicar o repertório no projeto sustenta esse resultado."
+        },
+        metas: {
+          dicas: [
+            "Alinhe as atividades do projeto com as habilidades prioritárias da Prova Paulista e das plataformas digitais da escola.",
+            "Acompanhe de perto a evolução dos estudantes atendidos pelo projeto (frequência, entrega de tarefas e avanço nas avaliações).",
+            "Compartilhe com a coordenação indicadores simples de impacto do projeto ao final de cada bimestre."
+          ],
+          ok: "Aqui está no teto. Conectar as ações do projeto às metas de aprendizagem e engajamento da escola sustenta esse desempenho."
+        },
+        diretor: {
+          dicas: [
+            "Realize alinhamentos periódicos com a Direção e a Coordenação para revisar metas do projeto, prioridades da escola e casos que pedem apoio.",
+            "Dê visibilidade às entregas, mostras, atendimentos e resultados alcançados pelos estudantes participantes do projeto.",
+            "Use as devolutivas da gestão para ajustar horários, espaços e estratégias de atendimento junto às turmas."
+          ],
+          ok: "Aqui está no teto. Manter o alinhamento próximo com a Direção e a visibilidade das ações do projeto garante essa avaliação."
+        }
+      }
+    }
+  };
+
+  let listaFiltradaIndices = baseAvaliados.map((_, i) => i);
+  let timerAtualizacao = null;
+  let registroNaoAvaliadoAtual = false;
+  const DATA_HOJE = new Date().toLocaleDateString('pt-BR');
+
+  function filtrarSeletor() {
+    const filtro = document.getElementById('filtroSegmento').value;
+    listaFiltradaIndices = baseAvaliados
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => filtro === 'todos' || item.segmento === filtro)
+      .map(({ idx }) => idx);
+
+    const sel = document.getElementById('seletorPessoa');
+    sel.innerHTML = listaFiltradaIndices.map((idxReal, pos) => {
+      const p = baseAvaliados[idxReal];
+      const soma = Object.values(p.valores).reduce((a, b) => a + b, 0);
+      const tagSeg = p.segmento === 'gestor' ? 'Gestão' : 'Projetos';
+      const tagNota = p.naoAvaliado ? 'Não avaliado' : `${soma.toFixed(2).replace('.', ',')}%`;
+      return `<option value="${idxReal}">${pos + 1}. ${p.nome} [${tagSeg} • Cat. ${p.cat} • ${tagNota}]</option>`;
+    }).join('');
+
+    if (listaFiltradaIndices.length > 0) {
+      sel.value = String(listaFiltradaIndices[0]);
+      carregarSelecionado();
+    }
+  }
+
+  function navegarPessoa(delta) {
+    const sel = document.getElementById('seletorPessoa');
+    const atualReal = parseInt(sel.value, 10);
+    const posAtual = listaFiltradaIndices.indexOf(atualReal);
+    if (posAtual === -1 || listaFiltradaIndices.length === 0) return;
+
+    let novaPos = posAtual + delta;
+    if (novaPos < 0) novaPos = listaFiltradaIndices.length - 1;
+    if (novaPos >= listaFiltradaIndices.length) novaPos = 0;
+
+    sel.value = String(listaFiltradaIndices[novaPos]);
+    carregarSelecionado();
+  }
+
+  function carregarSelecionado() {
+    const idxReal = parseInt(document.getElementById('seletorPessoa').value, 10) || 0;
+    const pessoa = baseAvaliados[idxReal];
+    if (!pessoa) return;
+
+    registroNaoAvaliadoAtual = Boolean(pessoa.naoAvaliado);
+    document.getElementById('segmentoTipo').value = pessoa.segmento;
+    document.getElementById('bonusStatus').value = pessoa.bonus;
+    document.getElementById('avaliado').value = `${pessoa.nome} (Cat. ${pessoa.cat})`;
+    document.getElementById('funcaoAtuacao').value = pessoa.atuacao || pessoa.perfil;
+
+    calibrarInterface(pessoa.valores);
+  }
+
+  function getItensAtivos() {
+    const seg = document.getElementById('segmentoTipo').value;
+    const bonus = document.getElementById('bonusStatus').value;
+    return configSegmentos[seg].itens[bonus];
+  }
+
+  function calibrarInterface(valoresIniciais = null) {
+    const itens = getItensAtivos();
+    const container = document.getElementById('indicadores-container');
+
+    // Preserva valores já digitados caso o usuário altere apenas bônus/segmento manualmente
+    const valoresAtuais = {};
+    itens.forEach(it => {
+      const el = document.getElementById(`val-${it.chave}`);
+      if (valoresIniciais && typeof valoresIniciais[it.chave] === 'number') {
+        valoresAtuais[it.chave] = valoresIniciais[it.chave];
+      } else if (el) {
+        valoresAtuais[it.chave] = parseFloat(String(el.value || '0').replace(',', '.')) || 0;
+      } else {
+        valoresAtuais[it.chave] = 0;
+      }
+    });
+
+    container.innerHTML = itens.map((it, idx) => `
+      <div class="indicator-card">
+        <div class="indicator-header">
+          <span class="title">${idx + 1}. ${it.nome}</span>
+          <span class="badge-max">Máx: ${it.max}%</span>
+        </div>
+        <div class="indicator-input-row">
+          <input type="number" id="val-${it.chave}" min="0" max="${it.max}" step="0.01" value="${valoresAtuais[it.chave]}" oninput="agendarAtualizacao()">
+          <span>%</span>
+          <span class="gap-info" id="gap-${it.chave}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    const maxTotal = itens.reduce((acc, i) => acc + i.max, 0);
+    document.getElementById('total-max-texto').textContent = `Máximo possível: ${formatarPct(maxTotal)}`;
+
+    atualizarTudo();
+  }
+
+  function formatarPct(num) {
+    const seguro = Number.isFinite(num) ? num : 0;
+    return seguro.toFixed(2).replace('.', ',') + '%';
+  }
+
+  function lerLimitado(id, maxPermitido) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const raw = String(el.value || '').replace(',', '.').trim();
+    if (raw === '') return 0;
+    let val = parseFloat(raw);
+    if (isNaN(val) || val < 0) val = 0;
+    if (val > maxPermitido) {
+      val = maxPermitido;
+      el.value = String(maxPermitido);
+    }
+    return val;
+  }
+
+  function obterFarol(pct) {
+    if (registroNaoAvaliadoAtual && pct === 0) {
+      return {
+        classe: 'farol-neutro',
+        nome: 'PROFISSIONAL NÃO AVALIADO',
+        faixa: 'Sem pontuação consolidada na etapa'
+      };
+    }
+    if (pct >= 80) {
+      return {
+        classe: 'farol-verde',
+        nome: 'FAROL VERDE',
+        faixa: 'Igual ou superior a 80% (80 pontos ou mais)'
+      };
+    }
+    if (pct >= 50) {
+      return {
+        classe: 'farol-amarelo',
+        nome: 'FAROL AMARELO',
+        faixa: 'A partir de 50% até menos de 80% (50 a 79,99 pontos)'
+      };
+    }
+    return {
+      classe: 'farol-vermelho',
+      nome: 'FAROL VERMELHO',
+      faixa: 'Abaixo de 50% (até 49,99 pontos)'
+    };
+  }
+
+  function agendarAtualizacao() {
+    if (timerAtualizacao) clearTimeout(timerAtualizacao);
+    timerAtualizacao = setTimeout(() => atualizarTudo(), 60);
+  }
+
+  function atualizarTudo() {
+    if (timerAtualizacao) {
+      clearTimeout(timerAtualizacao);
+      timerAtualizacao = null;
+    }
+
+    const seg = document.getElementById('segmentoTipo').value;
+    const bonus = document.getElementById('bonusStatus').value;
+    const cfg = configSegmentos[seg];
+    const itensCfg = cfg.itens[bonus];
+
+    const itens = itensCfg.map(it => {
+      const obtido = lerLimitado(`val-${it.chave}`, it.max);
+      const falta = Math.max(0, Number((it.max - obtido).toFixed(2)));
+      const gapEl = document.getElementById(`gap-${it.chave}`);
+      if (gapEl) {
+        gapEl.textContent = falta === 0 ? 'No máximo' : `Faltam ${formatarPct(falta)}`;
+      }
+      return { ...it, obtido, falta };
+    });
+
+    const totalObtido = Number(itens.reduce((acc, i) => acc + i.obtido, 0).toFixed(2));
+    const totalMax = Number(itens.reduce((acc, i) => acc + i.max, 0).toFixed(2));
+    const totalFalta = Math.max(0, Number((totalMax - totalObtido).toFixed(2)));
+    const farol = obterFarol(totalObtido);
+
+    document.getElementById('soma-percentual').textContent = formatarPct(totalObtido);
+
+    const painelFarol = document.getElementById('painel-farol');
+    painelFarol.className = `farol-banner ${farol.classe}`;
+    document.getElementById('painel-farol-titulo').textContent = farol.nome;
+    document.getElementById('painel-farol-faixa').textContent = farol.faixa;
+    document.getElementById('painel-farol-pct').textContent = formatarPct(totalObtido);
+
+    const docFarol = document.getElementById('doc-farol-box');
+    docFarol.className = `doc-farol-box ${farol.classe}`;
+    document.getElementById('doc-farol-titulo').textContent = farol.nome;
+    document.getElementById('doc-farol-detalhe').textContent = `${farol.faixa} • Obtido: ${formatarPct(totalObtido)}`;
+
+    document.getElementById('doc-titulo-principal').textContent = cfg.tituloDoc;
+
+    const diretorRaw = document.getElementById('diretor').value.trim();
+    const avaliadoRaw = document.getElementById('avaliado').value.trim();
+    const funcaoRaw = document.getElementById('funcaoAtuacao').value.trim();
+    const periodoRaw = document.getElementById('periodo').value.trim() || '2026';
+
+    document.getElementById('doc-escola').textContent = document.getElementById('escola').value || 'Não informada';
+    document.getElementById('doc-avaliado').textContent = avaliadoRaw || '___________________________________';
+    document.getElementById('doc-funcao').textContent = funcaoRaw || '_________________';
+    document.getElementById('doc-diretor').textContent = diretorRaw || '___________________________________';
+    document.getElementById('doc-periodo-data').textContent = `${periodoRaw} • ${DATA_HOJE}`;
+    document.getElementById('doc-segmento-info').textContent = `${cfg.descricaoPond} • ${bonus === 'com' ? 'Com bônus' : 'Sem bônus'}`;
+
+    document.getElementById('sig-diretor').textContent = diretorRaw || 'Diretor(a) Escolar';
+    document.getElementById('sig-avaliado').textContent = avaliadoRaw || 'Avaliado(a)';
+
+    const corpo = document.getElementById('corpo-tabela');
+    corpo.innerHTML = itens.map(item => `
+      <tr>
+        <td>${item.nome}</td>
+        <td class="num">${formatarPct(item.obtido)}</td>
+        <td class="num">${formatarPct(item.max)}</td>
+        <td class="num">${item.falta === 0 ? '0,00% (no teto)' : '+' + formatarPct(item.falta)}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('doc-total-obtido').textContent = formatarPct(totalObtido);
+    document.getElementById('doc-total-max').textContent = formatarPct(totalMax);
+    document.getElementById('doc-total-falta').textContent = formatarPct(totalFalta);
+
+    const comMargem = itens
+      .filter(i => i.falta > 0)
+      .sort((a, b) => b.falta - a.falta);
+
+    let resumo = `Classificação: ${farol.nome} (${farol.faixa}). `;
+    if (registroNaoAvaliadoAtual && totalObtido === 0) {
+      resumo += 'Registro indicado como "Profissional não avaliado" no levantamento.';
+    } else if (comMargem.length === 0) {
+      resumo += `A soma atingiu ${formatarPct(totalObtido)} de ${formatarPct(totalMax)} possíveis. Todos os itens estão no limite máximo previsto.`;
+    } else {
+      const listaMargens = comMargem
+        .map(i => `${i.nome} (+${formatarPct(i.falta)} para chegar a ${formatarPct(i.max)})`)
+        .join('; ');
+      resumo += `O total está em ${formatarPct(totalObtido)} de ${formatarPct(totalMax)} possíveis, com margem de ${formatarPct(totalFalta)} para avançar. Onde há maior espaço para ganhar porcentagem: ${listaMargens}.`;
+    }
+    document.getElementById('doc-resumo-margem').textContent = resumo;
+
+    const dicasContainer = document.getElementById('doc-dicas-container');
+    dicasContainer.innerHTML = itens.map(item => {
+      const info = cfg.dicas[item.chave];
+      const pillText = item.falta === 0
+        ? `${formatarPct(item.obtido)} / ${formatarPct(item.max)} • No limite`
+        : `${formatarPct(item.obtido)} / ${formatarPct(item.max)} • Margem de +${formatarPct(item.falta)}`;
+      const conteudoHtml = item.falta === 0
+        ? `<p>${info.ok}</p>`
+        : `<ul>${info.dicas.map(d => `<li>${d}</li>`).join('')}</ul>`;
+
+      return `
+        <div class="tip-card">
+          <div class="tip-title">
+            <span>${item.nome}</span>
+            <span class="delta-pill">${pillText}</span>
+          </div>
+          <div class="editable-area" contenteditable="true">${conteudoHtml}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function zerarValores() {
+    registroNaoAvaliadoAtual = false;
+    const itens = getItensAtivos();
+    itens.forEach(it => {
+      const el = document.getElementById(`val-${it.chave}`);
+      if (el) el.value = 0;
+    });
+    atualizarTudo();
+  }
+
+  function gerarPDF() {
+    atualizarTudo();
+    window.print();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    filtrarSeletor();
+  });
+</script>
+
+</body>
+</html>
